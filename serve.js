@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 8080;
+const PORT = Number(process.env.PORT) || 3000;
 const ROOT = path.join(__dirname, 'assets', 'public');
 
 const MIME = {
@@ -34,6 +34,6 @@ http.createServer((req, res) => {
         res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
         res.end(data);
     });
-}).listen(PORT, '127.0.0.1', () => {
-    console.log(`WIDE V3 actif sur http://localhost:${PORT}`);
+}).listen(PORT, '0.0.0.0', () => {
+    console.log(`WIDE V3 actif sur http://0.0.0.0:${PORT}`);
 });

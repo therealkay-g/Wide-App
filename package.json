@@ -4,7 +4,11 @@
   "description": "WIDE V3 — Gestion commerciale et POS multiplateforme (Android Capacitor, Windows Tauri, Web PWA) connecté à Supabase",
   "private": true,
   "scripts": {
-    "serve": "python -m http.server 8080 --directory assets/public",
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node tests/run_tests.js",
+    "lint": "node --check server.js && node tests/run_tests.js",
+    "serve": "node server.js",
     "test": "node tests/run_tests.js",
     "cap:sync": "npx cap sync android",
     "cap:android": "npx cap open android",
@@ -13,7 +17,8 @@
   },
   "dependencies": {
     "@capacitor/android": "^6.1.0",
-    "@capacitor/core": "^6.1.0"
+    "@capacitor/core": "^6.1.0",
+    "express": "^5.3.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.0",
