@@ -1,0 +1,22 @@
+{
+  "name": "wide-v3",
+  "version": "3.0.0",
+  "description": "WIDE V3 — Gestion commerciale et POS multiplateforme (Android Capacitor, Windows Tauri, Web PWA) connecté à Supabase",
+  "private": true,
+  "scripts": {
+    "serve": "python -m http.server 8080 --directory assets/public",
+    "test": "node tests/run_tests.js",
+    "cap:sync": "npx cap sync android",
+    "cap:android": "npx cap open android",
+    "tauri:dev": "npx tauri dev",
+    "tauri:build": "npx tauri build"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0",
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

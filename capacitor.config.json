@@ -1,0 +1,11 @@
+{
+  "appId": "com.wide.pos",
+  "appName": "WIDE",
+  "webDir": "assets/public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

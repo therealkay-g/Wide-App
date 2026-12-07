@@ -1,0 +1,60 @@
+{
+  "id": "./?source=pwa",
+  "name": "WIDE - Gestion commerciale",
+  "short_name": "WIDE",
+  "description": "Application configurable de gestion commerciale pour différents types de commerces.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101e2c",
+  "theme_color": "#101e2c",
+  "categories": [
+    "medical",
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "166x166",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "WIDE Desktop View"
+    },
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "166x166",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "WIDE Mobile View"
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": []
+}

@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+node_modules/
+src-tauri/target/
+*.log
+WIDE_V3_SOURCE.zip

@@ -1,0 +1,48 @@
+WIDE — Par Spider Team
+======================
+
+## Contenu du projet
+
+- `assets/public/` : application web embarquée (HTML, CSS, JavaScript, images, bibliothèques locales et fichiers PWA).
+- `assets/capacitor.config.json` : configuration Capacitor conservée.
+- `RAPPORT_CORRECTIONS.md` : audit, changements, tests exécutés et limites connues.
+
+## Lancer la version web
+
+Le moyen recommandé est de servir `assets/public/` en local, notamment pour garantir la disponibilité de l'API Web Crypto utilisée par PBKDF2 :
+
+1. Ouvrir un terminal dans `assets/public/`.
+2. Exécuter `python -m http.server 8080`.
+3. Ouvrir `http://localhost:8080` dans le navigateur.
+4. Au premier lancement, créer le compte administrateur avec un mot de passe d'au moins 8 caractères.
+
+Le Service Worker et le mode PWA nécessitent un contexte sécurisé (HTTPS ou localhost). L'ouverture directe par `file://` n'est pas recommandée.
+
+## Application Android
+
+La configuration Capacitor originale est conservée. Pour générer et tester une application Android, utiliser l'environnement Capacitor/Android du projet (Node.js, dépendances Capacitor, Android Studio et Android SDK). Le ZIP contient les sources ; il ne contient pas d'APK signé.
+
+## Stockage et sécurité
+
+- WIDE reste une application locale utilisant `localStorage`.
+- Aucune base de données externe ni aucun backend n'a été ajouté.
+- Les données ne sont pas synchronisées entre appareils.
+- Les mots de passe nouvellement créés sont hachés par PBKDF2-SHA-256 avec sel aléatoire.
+- Les anciens comptes Base64 sont migrés après leur première connexion réussie ; une sauvegarde de la table utilisateurs est conservée avant la migration.
+- Une authentification locale ne protège pas les données contre une personne ayant accès au profil navigateur ou aux fichiers de l'appareil.
+- Effectuer régulièrement des sauvegardes de l'appareil/profil navigateur. Ne pas considérer localStorage comme une sauvegarde professionnelle.
+
+## Devises
+
+La devise principale et le taux USD/CDF se règlent dans Administration > Taux de change. Chaque nouvelle vente mémorise la devise et le taux appliqués. Les anciennes ventes sans ces champs ne peuvent pas être reconstruites avec certitude et sont interprétées en CDF. Les prix produits et lots existants ne sont pas convertis automatiquement lors d'un changement de devise.
+
+## Limites fonctionnelles à connaître
+
+- Le bénéfice disponible est une estimation brute fondée sur le coût mémorisé dans les lignes de vente. Il ne s'agit pas d'un résultat net comptable.
+- Aucun module de dépenses n'existait dans la source et aucun module de dépenses complet n'a été inventé pendant cette correction ; le résultat net après dépenses n'est donc pas calculable.
+- L'annulation d'une vente restaure le stock et enregistre le remboursement du montant encaissé. Elle ne propose pas encore de remboursement partiel indépendant de l'annulation.
+- Les scénarios automatisés exécutés sont des tests logiques isolés avec données simulées ; une recette complète dans un vrai navigateur, sur Android et avec une imprimante reste nécessaire.
+
+## Notes de compatibilité
+
+Les clés LocalStorage historiques (`upharma_*`, `wide_drafts` et `upharma_drafts`) sont conservées. Les brouillons de l'ancienne clé sont copiés vers la clé WIDE sans supprimer la source historique.

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "WIDE",
+  "version": "3.0.0",
+  "identifier": "com.wide.pos",
+  "build": {
+    "frontendDist": "../assets/public"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "WIDE V3 — Gestion Commerciale & POS",
+        "width": 1280,
+        "height": 820,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": [
+      "../assets/public/assets/icons/pwa-512.png"
+    ]
+  }
+}
